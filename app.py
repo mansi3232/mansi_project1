@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request
 from sklearn.linear_model import LogisticRegression
 import pandas as pd
-
+import os
 
 # Load data
 url = "iris.csv"
@@ -42,6 +42,10 @@ def predict():
     return render_template('index.html', data=pred[0])
 
 
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Get port from environment variable or default to 5000
+    port = int(os.environ.get('PORT', 5000))
+    # Run app with host='0.0.0.0' for external access in production
+    app.run(host='0.0.0.0', port=port, debug=False)
 
